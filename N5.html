@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Học Tiếng Nhật N5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f8fafc; 
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { 
+            display: block; 
+            animation: slideFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+        
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flashcard-layer {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backface-visibility: hidden;
+        }
+
+        .glass-header {
+            background: rgba(248, 250, 252, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        ruby rt {
+            transform: translateY(-0.1rem);
+            font-size: 0.65em;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Header Gradient -->
+    <header class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 rounded-full bg-indigo-900 opacity-20 blur-2xl"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-extrabold tracking-tight">Tự Học Tiếng Nhật N5</h1>
+                    <p class="mt-1 text-indigo-100 font-medium opacity-90">Tổng hợp Từ vựng & Ngữ pháp trọng tâm (N5)</p>
+                </div>
+            </div>
+            
+            <!-- Chuyển đổi hệ chữ viết -->
+            <div class="flex items-center gap-3 bg-white/10 p-2 rounded-2xl backdrop-blur-md border border-white/20 self-start md:self-auto">
+                <span class="text-sm font-semibold text-indigo-50 ml-2 hidden sm:block"><i class="fa-solid fa-language mr-1"></i> Hiển thị:</span>
+                <div class="flex bg-indigo-900/30 rounded-xl p-1 relative">
+                    <button onclick="setWritingSystem('kana')" id="toggle-kana" class="relative z-10 px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all duration-300">Kana</button>
+                    <button onclick="setWritingSystem('kanji')" id="toggle-kanji" class="relative z-10 px-4 py-1.5 rounded-lg text-sm font-medium text-white hover:text-indigo-100 transition-all duration-300">Kanji</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Cụm Navigation Tabs -->
+        <div class="flex overflow-x-auto hide-scrollbar gap-2 mb-10 p-2 bg-white rounded-2xl shadow-sm border border-slate-100" id="main-tabs">
+            <button onclick="switchTab('verbs')" class="tab-btn active flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 whitespace-nowrap bg-indigo-600 text-white shadow-md transform scale-[1.02]" data-target="verbs">
+                <i class="fa-solid fa-person-running"></i> Động từ
+            </button>
+            <button onclick="switchTab('adjectives')" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-indigo-600" data-target="adjectives">
+                <i class="fa-solid fa-masks-theater"></i> Tính từ
+            </button>
+            <button onclick="switchTab('vocab')" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-indigo-600" data-target="vocab">
+                <i class="fa-solid fa-spell-check"></i> Từ vựng khác
+            </button>
+            <button onclick="switchTab('grammar')" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-indigo-600" data-target="grammar">
+                <i class="fa-solid fa-book-open"></i> Ngữ pháp
+            </button>
+            <button onclick="switchTab('flashcards')" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-indigo-600" data-target="flashcards">
+                <i class="fa-solid fa-layer-group"></i> Luyện tập
+            </button>
+        </div>
+
+        <!-- ================= VERBS TAB ================= -->
+        <div id="verbs" class="tab-content active">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">Động từ N5</h2>
+                    <p class="text-slate-500 text-sm mt-1 flex items-center gap-2" id="verbs-count"></p>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-search text-slate-400"></i>
+                    </div>
+                    <input type="text" id="search-verbs" class="block w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-200 shadow-sm" placeholder="Tìm kiếm (Kanji, Romaji, Tiếng Việt...)">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200 max-h-[650px] custom-scrollbar">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="glass-header sticky top-0 z-10">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Từ vựng (Tiếng Nhật)</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Ý nghĩa (Tiếng Việt)</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Nhóm</th>
+                        </tr>
+                    </thead>
+                    <tbody id="verbs-table-body" class="bg-white divide-y divide-slate-100">
+                        <!-- Content injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= ADJECTIVES TAB ================= -->
+        <div id="adjectives" class="tab-content">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">Tính từ N5</h2>
+                    <p class="text-slate-500 text-sm mt-1" id="adj-count"></p>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-search text-slate-400"></i>
+                    </div>
+                    <input type="text" id="search-adj" class="block w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl leading-5 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-200 shadow-sm" placeholder="Tìm kiếm tính từ...">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200 max-h-[650px] custom-scrollbar">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="glass-header sticky top-0 z-10">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Từ vựng (Tiếng Nhật)</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Ý nghĩa (Tiếng Việt)</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Loại tính từ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adj-table-body" class="bg-white divide-y divide-slate-100">
+                        <!-- Content injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= VOCAB TAB ================= -->
+        <div id="vocab" class="tab-content">
+            <div class="space-y-12">
+                <!-- Section 1: Question Words -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-indigo-900 flex items-center gap-2"><i class="fa-solid fa-circle-question text-indigo-500"></i> Từ nghi vấn (Câu hỏi)</h2>
+                            <p class="text-slate-500 text-sm mt-1" id="qw-count"></p>
+                        </div>
+                        <div class="relative w-full md:w-72">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-search text-slate-400"></i>
+                            </div>
+                            <input type="text" id="search-qw" class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-lg leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white sm:text-sm transition duration-200" placeholder="Tìm kiếm từ vựng...">
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[400px] custom-scrollbar">
+                        <table class="min-w-full divide-y divide-slate-200">
+                            <thead class="bg-slate-50 sticky top-0 z-10">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Tiếng Nhật</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Ý nghĩa (Tiếng Việt)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="qw-table-body" class="bg-white divide-y divide-slate-100">
+                                <!-- Content injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 2: Time Words -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-indigo-900 flex items-center gap-2"><i class="fa-solid fa-calendar-days text-indigo-500"></i> Thời gian (Thứ, Tháng, Ngày)</h2>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[500px] custom-scrollbar">
+                        <table class="min-w-full divide-y divide-slate-200">
+                            <thead class="bg-slate-50 sticky top-0 z-10">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider w-1/2">Tiếng Nhật</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider w-1/2">Ý nghĩa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="time-table-body" class="bg-white divide-y divide-slate-100">
+                                <!-- Content injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= GRAMMAR TAB ================= -->
+        <div id="grammar" class="tab-content">
+            <div class="mb-8">
+                <h2 class="text-2xl font-extrabold text-slate-800">Điểm Ngữ pháp Trọng tâm</h2>
+                <p class="text-slate-500 text-sm mt-2">Tổng hợp các cấu trúc, đại từ, trợ từ và quy tắc chia thể tiếng Nhật N5.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                <div class="w-full lg:w-1/3 lg:sticky lg:top-6" id="grammar-sidebar"></div>
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden min-h-[500px] flex flex-col">
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 px-8 py-5 border-b border-indigo-100">
+                            <h3 class="text-xl font-extrabold text-indigo-900 leading-tight" id="grammar-title"></h3>
+                        </div>
+                        <div class="p-8 text-slate-700 leading-relaxed text-base flex-grow" id="grammar-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FLASHCARDS TAB ================= -->
+        <div id="flashcards" class="tab-content">
+            <div class="mb-10 text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-extrabold text-slate-800">Luyện tập Flashcards</h2>
+                <p class="text-slate-500 mt-3 text-base">Chọn bộ thẻ và nhấn vào thẻ để lật kiểm tra. Sử dụng mũi tên bên dưới hoặc thao tác vuốt để chuyển thẻ.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto flex flex-col items-center">
+                <!-- Deck Selector -->
+                <div class="w-full flex flex-wrap justify-center gap-3 mb-8" id="deck-selector">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Progress/Counter -->
+                <div class="w-full flex items-center justify-between mb-4 px-4">
+                    <span class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Tiến trình</span>
+                    <span class="text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full" id="flashcard-counter"></span>
+                </div>
+
+                <!-- Card Container -->
+                <div class="relative w-full aspect-[4/3] sm:aspect-[2/1] cursor-pointer group perspective-1000" onclick="toggleFlashcard()">
+                    
+                    <!-- Front (Japanese) -->
+                    <div id="card-front" class="flashcard-layer absolute inset-0 w-full h-full rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-100 bg-gradient-to-br from-white to-slate-50 flex flex-col items-center justify-center p-8 text-center opacity-100 hover:shadow-[0_8px_30px_rgb(79,70,229,0.15)] hover:border-indigo-200">
+                        <div class="flex-grow flex flex-col items-center justify-center">
+                            <p class="text-6xl sm:text-7xl font-black text-slate-800 mb-4" id="card-jp"></p>
+                            <p class="text-xl text-slate-400 font-medium" id="card-subtitle"></p>
+                        </div>
+                        <div class="mt-auto pt-6 text-xs font-bold text-slate-300 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> Chạm để lật
+                        </div>
+                    </div>
+
+                    <!-- Back (Vietnamese) -->
+                    <div id="card-back" class="flashcard-layer absolute inset-0 w-full h-full rounded-3xl shadow-[0_8px_30px_rgb(79,70,229,0.15)] border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-blue-50 flex flex-col items-center justify-center p-8 text-center opacity-0 scale-95 pointer-events-none">
+                        <div class="flex-grow flex flex-col items-center justify-center w-full">
+                            <p class="text-3xl sm:text-4xl font-extrabold text-indigo-900 mb-5 leading-tight w-full px-4" id="card-vn"></p>
+                            <div id="card-badges" class="flex flex-wrap justify-center gap-2 mt-2"></div>
+                        </div>
+                        <div class="mt-auto pt-6 text-xs font-bold text-indigo-400 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> Chạm để lật lại
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center gap-8 mt-10">
+                    <button onclick="prevCard()" class="w-14 h-14 rounded-full bg-white shadow-md border border-slate-100 text-slate-600 hover:text-indigo-600 hover:border-indigo-300 hover:shadow-lg hover:scale-105 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-left text-xl"></i>
+                    </button>
+                    
+                    <button onclick="nextCard()" class="w-14 h-14 rounded-full bg-indigo-600 shadow-md shadow-indigo-200 text-white hover:bg-indigo-700 hover:shadow-lg hover:scale-105 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-right text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // --- DATA (RICH WITH KANJI & KANA) ---
+        const verbs = [
+            { kanji: "開く", kana: "あく", romaji: "aku", vn: "mở, trong trạng thái mở", group: "1" },
+            { kanji: "歩く", kana: "あるく", romaji: "aruku", vn: "đi bộ, đi dạo", group: "1" },
+            { kanji: "行く", kana: "いく", romaji: "iku", vn: "đi", group: "1" },
+            { kanji: "置く", kana: "おく", romaji: "oku", vn: "đặt, để", group: "1" },
+            { kanji: "書く", kana: "かく", romaji: "kaku", vn: "viết, vẽ", group: "1" },
+            { kanji: "聞く", kana: "きく", romaji: "kiku", vn: "nghe, hỏi", group: "1" },
+            { kanji: "咲く", kana: "さく", romaji: "saku", vn: "nở (hoa)", group: "1" },
+            { kanji: "着く", kana: "つく", romaji: "tsuku", vn: "đến, đến nơi", group: "1" },
+            { kanji: "鳴く", kana: "なく", romaji: "naku", vn: "hót, sủa, kêu", group: "1" },
+            { kanji: "履く", kana: "はく", romaji: "haku", vn: "đi (giày/dép), mặc (quần)", group: "1" },
+            { kanji: "働く", kana: "はたらく", romaji: "hataraku", vn: "làm việc", group: "1" },
+            { kanji: "引く", kana: "ひく", romaji: "hiku", vn: "kéo", group: "1" },
+            { kanji: "弾く", kana: "ひく", romaji: "hiku", vn: "chơi (nhạc cụ)", group: "1" },
+            { kanji: "吹く", kana: "ふく", romaji: "fuku", vn: "thở, thổi (sáo)", group: "1" },
+            { kanji: "磨く", kana: "みがく", romaji: "migaku", vn: "chùi, chải, đánh (bóng)", group: "1" },
+            { kanji: "泳ぐ", kana: "およぐ", romaji: "oyogu", vn: "bơi", group: "1" },
+            { kanji: "脱ぐ", kana: "ぬぐ", romaji: "nugu", vn: "cởi (đồ giày dép)", group: "1" },
+            { kanji: "押す", kana: "おす", romaji: "osu", vn: "đẩy", group: "1" },
+            { kanji: "返す", kana: "かえす", romaji: "kaesu", vn: "về, trả lại", group: "1" },
+            { kanji: "貸す", kana: "かす", romaji: "kasu", vn: "cho vay, cho mượn", group: "1" },
+            { kanji: "消す", kana: "けす", romaji: "kesu", vn: "tắt, dập", group: "1" },
+            { kanji: "差す", kana: "さす", romaji: "sasu", vn: "mở (cái ô dù)", group: "1" },
+            { kanji: "出す", kana: "だす", romaji: "dasu", vn: "gửi, nộp", group: "1" },
+            { kanji: "無くす", kana: "なくす", romaji: "nakusu", vn: "mất", group: "1" },
+            { kanji: "話す", kana: "はなす", romaji: "hanasu", vn: "nói, nói chuyện", group: "1" },
+            { kanji: "渡す", kana: "わたす", romaji: "watasu", vn: "giao, trao", group: "1" },
+            { kanji: "死ぬ", kana: "しぬ", romaji: "shinu", vn: "chết", group: "1" },
+            { kanji: "遊ぶ", kana: "あそぶ", romaji: "asobu", vn: "chơi", group: "1" },
+            { kanji: "呼ぶ", kana: "よぶ", romaji: "yobu", vn: "gọi, mời", group: "1" },
+            { kanji: "住む", kana: "すむ", romaji: "sumu", vn: "sống, cư trú", group: "1" },
+            { kanji: "頼む", kana: "たのむ", romaji: "tanomu", vn: "hỏi, đề nghị, nhờ cậy", group: "1" },
+            { kanji: "飲む", kana: "のむ", romaji: "nomu", vn: "uống", group: "1" },
+            { kanji: "休む", kana: "やすむ", romaji: "yasumu", vn: "nghỉ ngơi, vắng mặt", group: "1" },
+            { kanji: "読む", kana: "よむ", romaji: "yomu", vn: "đọc", group: "1" },
+            { kanji: "会う", kana: "あう", romaji: "au", vn: "gặp, gặp gỡ", group: "1" },
+            { kanji: "洗う", kana: "あらう", romaji: "arau", vn: "rửa, giặt", group: "1" },
+            { kanji: "言う", kana: "いう", romaji: "iu", vn: "nói, kể", group: "1" },
+            { kanji: "歌う", kana: "うたう", romaji: "utau", vn: "hát", group: "1" },
+            { kanji: "買う", kana: "かう", romaji: "kau", vn: "mua", group: "1" },
+            { kanji: "吸う", kana: "すう", romaji: "suu", vn: "hút (thuốc)", group: "1" },
+            { kanji: "違う", kana: "ちがう", romaji: "chigau", vn: "khác", group: "1" },
+            { kanji: "使う", kana: "つかう", romaji: "tsukau", vn: "dùng, sử dụng", group: "1" },
+            { kanji: "習う", kana: "ならう", romaji: "narau", vn: "học (từ ai đó)", group: "1" },
+            { kanji: "立つ", kana: "たつ", romaji: "tatsu", vn: "đứng, trôi qua (thời gian)", group: "1" },
+            { kanji: "待つ", kana: "まつ", romaji: "matsu", vn: "đợi", group: "1" },
+            { kanji: "持つ", kana: "もつ", romaji: "motsu", vn: "có, giữ", group: "1" },
+            { kanji: "有る", kana: "ある", romaji: "aru", vn: "có, tồn tại (đồ vật, sự vật)", group: "1" },
+            { kanji: "売る", kana: "うる", romaji: "uru", vn: "bán", group: "1" },
+            { kanji: "終わる", kana: "おわる", romaji: "owaru", vn: "kết thúc", group: "1" },
+            { kanji: "帰る", kana: "かえる", romaji: "kaeru", vn: "về, về nhà", group: "1" },
+            { kanji: "掛かる", kana: "かかる", romaji: "kakaru", vn: "mất (thời gian/ tiền)", group: "1" },
+            { kanji: "被る", kana: "かぶる", romaji: "kaburu", vn: "đội (mũ)", group: "1" },
+            { kanji: "〜がる", kana: "〜がる", romaji: "~garu", vn: "muốn (ngôi thứ ba)", group: "1" },
+            { kanji: "切る", kana: "きる", romaji: "kiru", vn: "cắt", group: "1" },
+            { kanji: "困る", kana: "こまる", romaji: "komaru", vn: "phiền toái, gặp vấn đề", group: "1" },
+            { kanji: "閉まる", kana: "しまる", romaji: "shimaru", vn: "đóng, trong tình trạng đóng", group: "1" },
+            { kanji: "知る", kana: "しる", romaji: "shiru", vn: "biết", group: "1" },
+            { kanji: "座る", kana: "すわる", romaji: "suwaru", vn: "ngồi xuống", group: "1" },
+            { kanji: "作る", kana: "つくる", romaji: "tsukuru", vn: "tạo ra, làm, nấu", group: "1" },
+            { kanji: "止まる", kana: "とまる", romaji: "tomaru", vn: "dừng", group: "1" },
+            { kanji: "取る", kana: "とる", romaji: "toru", vn: "lấy", group: "1" },
+            { kanji: "成る", kana: "なる", romaji: "naru", vn: "trở thành", group: "1" },
+            { kanji: "登る", kana: "のぼる", romaji: "noboru", vn: "trèo, leo", group: "1" },
+            { kanji: "乗る", kana: "のる", romaji: "noru", vn: "lên (xe)", group: "1" },
+            { kanji: "入る", kana: "はいる", romaji: "hairu", vn: "vào", group: "1" },
+            { kanji: "走る", kana: "はしる", romaji: "hashiru", vn: "chạy", group: "1" },
+            { kanji: "始まる", kana: "はじまる", romaji: "hajimaru", vn: "bắt đầu", group: "1" },
+            { kanji: "張る", kana: "はる", romaji: "haru", vn: "dán, dính", group: "1" },
+            { kanji: "降る", kana: "ふる", romaji: "furu", vn: "rơi (mưa/tuyết)", group: "1" },
+            { kanji: "曲がる", kana: "まがる", romaji: "magaru", vn: "rẽ, quẹo", group: "1" },
+            { kanji: "やる", kana: "やる", romaji: "yaru", vn: "làm", group: "1" },
+            { kanji: "分かる", kana: "わかる", romaji: "wakaru", vn: "hiểu", group: "1" },
+            { kanji: "渡る", kana: "わたる", romaji: "wataru", vn: "vượt", group: "1" },
+            // Group 2
+            { kanji: "開ける", kana: "あける", romaji: "akeru", vn: "mở (ai đó mở)", group: "2" },
+            { kanji: "上げる", kana: "あげる", romaji: "ageru", vn: "đưa, cho, tặng", group: "2" },
+            { kanji: "入れる", kana: "いれる", romaji: "ireru", vn: "điền vào, nhét vào", group: "2" },
+            { kanji: "生まれる", kana: "うまれる", romaji: "umareru", vn: "được sinh ra", group: "2" },
+            { kanji: "教える", kana: "おしえる", romaji: "oshieru", vn: "nói cho biết, dạy", group: "2" },
+            { kanji: "覚える", kana: "おぼえる", romaji: "oboeru", vn: "nhớ (ghi nhớ)", group: "2" },
+            { kanji: "掛ける", kana: "かける", romaji: "kakeru", vn: "gọi (điện thoại) / đeo (kính)", group: "2" },
+            { kanji: "消える", kana: "きえる", romaji: "kieru", vn: "dập, tắt", group: "2" },
+            { kanji: "答える", kana: "こたえる", romaji: "kotaeru", vn: "trả lời, phản hồi", group: "2" },
+            { kanji: "閉める", kana: "しめる", romaji: "shimeru", vn: "đóng (ai đó đóng)", group: "2" },
+            { kanji: "食べる", kana: "たべる", romaji: "taberu", vn: "ăn", group: "2" },
+            { kanji: "疲れる", kana: "つかれる", romaji: "tsukareru", vn: "mệt mỏi", group: "2" },
+            { kanji: "点ける", kana: "つける", romaji: "tsukeru", vn: "bật (đèn điện)", group: "2" },
+            { kanji: "勤める", kana: "つとめる", romaji: "tsutomeru", vn: "làm việc cho...", group: "2" },
+            { kanji: "出る", kana: "でる", romaji: "deru", vn: "rời đi, tham dự", group: "2" },
+            { kanji: "並べる", kana: "ならべる", romaji: "naraberu", vn: "xếp hàng", group: "2" },
+            { kanji: "晴れる", kana: "はれる", romaji: "hareru", vn: "nắng", group: "2" },
+            { kanji: "見せる", kana: "みせる", romaji: "miseru", vn: "cho xem", group: "2" },
+            { kanji: "忘れる", kana: "わすれる", romaji: "wasureru", vn: "quên", group: "2" },
+            { kanji: "浴びる", kana: "あびる", romaji: "abiru", vn: "tắm (vòi sen)", group: "2" },
+            { kanji: "居る", kana: "いる", romaji: "iru", vn: "tồn tại (người/động vật)", group: "2" },
+            { kanji: "起きる", kana: "おきる", romaji: "okiru", vn: "ngủ dậy, dậy", group: "2" },
+            { kanji: "降りる", kana: "おりる", romaji: "oriru", vn: "xuống (xe)", group: "2" },
+            { kanji: "借りる", kana: "かりる", romaji: "kariru", vn: "mượn, vay", group: "2" },
+            { kanji: "着る", kana: "きる", romaji: "kiru", vn: "mặc (áo)", group: "2" },
+            { kanji: "出来る", kana: "できる", romaji: "dekiru", vn: "có thể, sẵn sàng", group: "2" },
+            { kanji: "見る", kana: "みる", romaji: "miru", vn: "nhìn, ngắm, xem", group: "2" },
+            // Group 3
+            { kanji: "会議をする", kana: "かいぎをする", romaji: "kaigi o suru", vn: "tổ chức họp", group: "3" },
+            { kanji: "買い物をする", kana: "かいものをする", romaji: "kaimono o suru", vn: "mua sắm", group: "3" },
+            { kanji: "結婚をする", kana: "けっこんをする", romaji: "kekkon o suru", vn: "kết hôn", group: "3" },
+            { kanji: "コピーをする", kana: "コピーをする", romaji: "kopii o suru", vn: "sao chép, copy", group: "3" },
+            { kanji: "散歩をする", kana: "さんぽをする", romaji: "sanpo o suru", vn: "đi dạo", group: "3" },
+            { kanji: "仕事をする", kana: "しごとをする", romaji: "shigoto o suru", vn: "làm việc", group: "3" },
+            { kanji: "質問をする", kana: "しつもんをする", romaji: "shitsumon o suru", vn: "đặt câu hỏi", group: "3" },
+            { kanji: "する", kana: "する", romaji: "suru", vn: "làm", group: "3" },
+            { kanji: "宿題をする", kana: "しゅくだいをする", romaji: "shukudai o suru", vn: "làm bài tập", group: "3" },
+            { kanji: "洗濯をする", kana: "せんたくをする", romaji: "sentaku o suru", vn: "giặt quần áo", group: "3" },
+            { kanji: "掃除をする", kana: "そうじをする", romaji: "souji o suru", vn: "dọn dẹp", group: "3" },
+            { kanji: "電話をする", kana: "でんわをする", romaji: "denwa o suru", vn: "gọi điện", group: "3" },
+            { kanji: "話をする", kana: "はなしをする", romaji: "hanashi o suru", vn: "nói chuyện", group: "3" },
+            { kanji: "パーティーをする", kana: "パーティーをする", romaji: "paatii o suru", vn: "tổ chức tiệc", group: "3" },
+            { kanji: "勉強をする", kana: "べんきょうをする", romaji: "benkyou o suru", vn: "học", group: "3" },
+            { kanji: "料理をする", kana: "りょうりをする", romaji: "ryouri o suru", vn: "nấu ăn", group: "3" },
+            { kanji: "旅行をする", kana: "りょこうをする", romaji: "ryokou o suru", vn: "đi du lịch", group: "3" },
+            { kanji: "練習をする", kana: "れんしゅうをする", romaji: "renshuu o suru", vn: "luyện tập", group: "3" },
+            { kanji: "来る", kana: "くる", romaji: "kuru", vn: "đến", group: "3" }
+        ];
+
+        const adjectives = [
+            { kanji: "広い", kana: "ひろい", vn: "Rộng", type: "Đuôi -i" },
+            { kanji: "高い", kana: "たかい", vn: "Cao", type: "Đuôi -i" },
+            { kanji: "低い", kana: "ひくい", vn: "Thấp", type: "Đuôi -i" },
+            { kanji: "長い", kana: "ながい", vn: "Dài", type: "Đuôi -i" },
+            { kanji: "重い", kana: "おもい", vn: "Nặng", type: "Đuôi -i" },
+            { kanji: "軽い", kana: "かるい", vn: "Nhẹ", type: "Đuôi -i" },
+            { kanji: "強い", kana: "つよい", vn: "Mạnh, khỏe", type: "Đuôi -i" },
+            { kanji: "弱い", kana: "よわい", vn: "Yếu", type: "Đuôi -i" },
+            { kanji: "暗い", kana: "くらい", vn: "Tối", type: "Đuôi -i" },
+            { kanji: "明るい", kana: "あかるい", vn: "Sáng / Vui tươi", type: "Đuôi -i" },
+            { kanji: "可愛い", kana: "かわいい", vn: "Đáng yêu", type: "Đuôi -i" },
+            { kanji: "大きい", kana: "おおきい", vn: "To, lớn", type: "Đuôi -i" },
+            { kanji: "小さい", kana: "ちいさい", vn: "Nhỏ, bé", type: "Đuôi -i" },
+            { kanji: "高い", kana: "たかい", vn: "Đắt", type: "Đuôi -i" },
+            { kanji: "安い", kana: "やすい", vn: "Rẻ", type: "Đuôi -i" },
+            { kanji: "新しい", kana: "あたらしい", vn: "Mới", type: "Đuôi -i" },
+            { kanji: "古い", kana: "ふるい", vn: "Cũ", type: "Đuôi -i" },
+            { kanji: "いい", kana: "いい", vn: "Tốt, đẹp", type: "Đuôi -i" },
+            { kanji: "悪い", kana: "わるい", vn: "Xấu, tồi", type: "Đuôi -i" },
+            { kanji: "難しい", kana: "むずかしい", vn: "Khó", type: "Đuôi -i" },
+            { kanji: "易しい", kana: "やさしい", vn: "Dễ", type: "Đuôi -i" },
+            { kanji: "遠い", kana: "とおい", vn: "Xa", type: "Đuôi -i" },
+            { kanji: "近い", kana: "ちかい", vn: "Gần", type: "Đuôi -i" },
+            { kanji: "美味しい", kana: "おいしい", vn: "Ngon", type: "Đuôi -i" },
+            { kanji: "不味い", kana: "まずい", vn: "Chán", type: "Đuôi -i" },
+            { kanji: "忙しい", kana: "いそがしい", vn: "Bận rộn", type: "Đuôi -i" },
+            { kanji: "暑い", kana: "あつい", vn: "Nóng / Dày", type: "Đuôi -i" },
+            { kanji: "寒い", kana: "さむい", vn: "Lạnh (nhiệt độ)", type: "Đuôi -i" },
+            { kanji: "冷たい", kana: "つめたい", vn: "Lạnh (đồ ăn)", type: "Đuôi -i" },
+            { kanji: "暖かい", kana: "あたたかい", vn: "Ấm", type: "Đuôi -i" },
+            { kanji: "涼しい", kana: "すずしい", vn: "Mát", type: "Đuôi -i" },
+            { kanji: "面白い", kana: "おもしろい", vn: "Thú vị", type: "Đuôi -i" },
+            { kanji: "つまらない", kana: "つまらない", vn: "Nhàm chán", type: "Đuôi -i" },
+            { kanji: "狭い", kana: "せまい", vn: "Hẹp", type: "Đuôi -i" },
+            { kanji: "甘い", kana: "あまい", vn: "Ngọt", type: "Đuôi -i" },
+            { kanji: "辛い", kana: "からい", vn: "Cay", type: "Đuôi -i" },
+            { kanji: "薄い", kana: "うすい", vn: "Mỏng / Nhạt", type: "Đuôi -i" },
+            { kanji: "太い", kana: "ふとい", vn: "Béo", type: "Đuôi -i" },
+            { kanji: "細い", kana: "ほそい", vn: "Gầy", type: "Đuôi -i" },
+            { kanji: "若い", kana: "わかい", vn: "Trẻ", type: "Đuôi -i" },
+            { kanji: "少ない", kana: "すくない", vn: "Ít", type: "Đuôi -i" },
+            { kanji: "多い", kana: "おおい", vn: "Nhiều", type: "Đuôi -i" },
+            { kanji: "痛い", kana: "いたい", vn: "Đau", type: "Đuôi -i" },
+            { kanji: "汚い", kana: "きたない", vn: "Bẩn thỉu", type: "Đuôi -i" },
+            { kanji: "危ない", kana: "あぶない", vn: "Nguy hiểm", type: "Đuôi -i" },
+            { kanji: "うるさい", kana: "うるさい", vn: "Ồn", type: "Đuôi -i" },
+            { kanji: "楽しい", kana: "たのしい", vn: "Vui", type: "Đuôi -i" },
+            { kanji: "欲しい", kana: "ほしい", vn: "Muốn", type: "Đuôi -i" },
+            { kanji: "青い", kana: "あおい", vn: "Xanh", type: "Đuôi -i" },
+            { kanji: "赤い", kana: "あかい", vn: "Đỏ", type: "Đuôi -i" },
+            { kanji: "黄色い", kana: "きいろい", vn: "Vàng", type: "Đuôi -i" },
+            { kanji: "黒い", kana: "くろい", vn: "Đen", type: "Đuôi -i" },
+            { kanji: "白い", kana: "しろい", vn: "Trắng", type: "Đuôi -i" },
+            { kanji: "茶色い", kana: "ちゃいろい", vn: "Nâu", type: "Đuôi -i" },
+            { kanji: "ぬるい", kana: "ぬるい", vn: "Âm ấm", type: "Đuôi -i" },
+            { kanji: "丸い", kana: "まるい", vn: "Tròn", type: "Đuôi -i" },
+            // Đuôi na
+            { kanji: "きれい", kana: "きれい", vn: "Đẹp, sạch", type: "Đuôi -na" },
+            { kanji: "有名", kana: "ゆうめい", vn: "Nổi tiếng", type: "Đuôi -na" },
+            { kanji: "丁寧", kana: "ていねい", vn: "Lịch sự", type: "Đuôi -na" },
+            { kanji: "好き", kana: "すき", vn: "Thích", type: "Đuôi -na" },
+            { kanji: "嫌い", kana: "きらい", vn: "Ghét", type: "Đuôi -na" },
+            { kanji: "静か", kana: "しずか", vn: "Yên tĩnh", type: "Đuôi -na" },
+            { kanji: "暇", kana: "ひま", vn: "Rảnh rỗi", type: "Đuôi -na" },
+            { kanji: "賑やか", kana: "にぎやか", vn: "Nhộn nhịp", type: "Đuôi -na" },
+            { kanji: "便利", kana: "べんり", vn: "Tiện lợi", type: "Đuôi -na" },
+            { kanji: "元気", kana: "げんき", vn: "Khỏe", type: "Đuôi -na" },
+            { kanji: "色々", kana: "いろいろ", vn: "Nhiều", type: "Đuôi -na" },
+            { kanji: "大丈夫", kana: "だいじょうぶ", vn: "Không sao", type: "Đuôi -na" },
+            { kanji: "丈夫", kana: "じょうぶ", vn: "Khỏe mạnh", type: "Đuôi -na" },
+            { kanji: "大変", kana: "たいへん", vn: "Khó, vất vả", type: "Đuôi -na" },
+            { kanji: "楽", kana: "らく", vn: "Tiện, dễ", type: "Đuôi -na" },
+            { kanji: "嫌", kana: "いや", vn: "Khó chịu", type: "Đuôi -na" },
+            { kanji: "大切", kana: "たいせつ", vn: "Quan trọng", type: "Đuôi -na" },
+            { kanji: "上手", kana: "じょうず", vn: "Giỏi", type: "Đuôi -na" },
+            { kanji: "下手", kana: "へた", vn: "Dốt, kém", type: "Đuôi -na" },
+            { kanji: "一生懸命", kana: "いっしょうけんめい", vn: "Chăm chỉ", type: "Đuôi -na" },
+            { kanji: "危険", kana: "きけん", vn: "Nguy hiểm", type: "Đuôi -na" },
+            { kanji: "残念", kana: "ざんねん", vn: "Tiếc, không may", type: "Đuôi -na" },
+            { kanji: "心配", kana: "しんぱい", vn: "Lo lắng", type: "Đuôi -na" },
+            { kanji: "自由", kana: "じゆう", vn: "Tự do", type: "Đuôi -na" },
+            { kanji: "十分", kana: "じゅうぶん", vn: "Đủ", type: "Đuôi -na" },
+            { kanji: "大好き", kana: "だいすき", vn: "Cực thích", type: "Đuôi -na" },
+            { kanji: "適当", kana: "てきとう", vn: "Phù hợp", type: "Đuôi -na" },
+            { kanji: "特別", kana: "とくべつ", vn: "Đặc biệt", type: "Đuôi -na" },
+            { kanji: "熱心", kana: "ねっしん", vn: "Nhiệt huyết", type: "Đuôi -na" },
+            { kanji: "必要", kana: "ひつよう", vn: "Cần thiết", type: "Đuôi -na" },
+            { kanji: "真面目", kana: "まじめ", vn: "Nghiêm túc", type: "Đuôi -na" },
+            { kanji: "真っ直ぐ", kana: "まっすぐ", vn: "Thẳng", type: "Đuôi -na" },
+            { kanji: "無理", kana: "むり", vn: "Không thể", type: "Đuôi -na" },
+            { kanji: "立派", kana: "りっぱ", vn: "Tuyệt vời", type: "Đuôi -na" }
+        ];
+
+        const questionWords = [
+            { kanji: "何", kana: "なん / なに", vn: "Cái gì" },
+            { kanji: "誰", kana: "だれ / どなた [lịch sự]", vn: "Ai" },
+            { kanji: "誰の", kana: "だれの / どなたの [lịch sự]", vn: "Của ai" },
+            { kanji: "誰と", kana: "だれと / どなたと [lịch sự]", vn: "Với ai" },
+            { kanji: "何番", kana: "なんばん", vn: "Số bao nhiêu" },
+            { kanji: "何時", kana: "なんじ", vn: "Mấy giờ" },
+            { kanji: "何で", kana: "なんで / なにで", vn: "Bằng cách nào, phương tiện" },
+            { kanji: "何曜日", kana: "なんようび", vn: "Thứ mấy" },
+            { kanji: "何日", kana: "なんにち", vn: "Ngày mấy" },
+            { kanji: "何月", kana: "なんがつ", vn: "Tháng mấy" },
+            { kanji: "いつ", kana: "いつ", vn: "Khi nào, bao giờ" },
+            { kanji: "いくら", kana: "いくら", vn: "Bao nhiêu (tiền)" },
+            { kanji: "いくつ", kana: "いくつ / なんこ [vật nhỏ]", vn: "Bao nhiêu cái (đồ vật)" },
+            { kanji: "何人", kana: "なんにん", vn: "Bao nhiêu người" },
+            { kanji: "何本", kana: "なんほん / なんぼん", vn: "Bao nhiêu cái (hình dáng dài)" },
+            { kanji: "何枚", kana: "なんまい", vn: "Bao nhiêu chiếc/tờ (vật mỏng)" },
+            { kanji: "何冊", kana: "なんさつ", vn: "Bao nhiêu quyển/cuốn" },
+            { kanji: "何回", kana: "なんかい / なんど", vn: "Bao nhiêu lần, mấy lần" },
+            { kanji: "何時間", kana: "なんじかん", vn: "Bao lâu (mất bao nhiêu giờ)" },
+            { kanji: "何分", kana: "なんぷん / なんふん", vn: "Bao nhiêu phút" },
+            { kanji: "どのぐらい", kana: "どのぐらい / どのくらい", vn: "Bao lâu, bao nhiêu" },
+            { kanji: "どこ", kana: "どこ / どちら [lịch sự]", vn: "Ở đâu" },
+            { kanji: "どこで", kana: "どこで / どちらで [lịch sự]", vn: "Tại đâu (hành động xảy ra)" },
+            { kanji: "どこに", kana: "どこに / どちらに [lịch sự]", vn: "Ở đâu (sự tồn tại)" },
+            { kanji: "どこへ", kana: "どこへ / どちらへ [lịch sự]", vn: "Đến đâu (hướng đi)" },
+            { kanji: "どれ", kana: "どれ / どちら [lịch sự]", vn: "Cái nào" },
+            { kanji: "どの", kana: "どの / どちらの [lịch sự]", vn: "Cái... nào" },
+            { kanji: "どこの", kana: "どこの / どちらの [lịch sự]", vn: "Của công ty/nước nào" },
+            { kanji: "どうして", kana: "どうして / なんで / なぜ [lịch sự]", vn: "Vì sao" }
+        ];
+
+        const timeWords = [
+            { kanji: "月曜日", kana: "げつようび", vn: "Thứ 2" },
+            { kanji: "火曜日", kana: "かようび", vn: "Thứ 3" },
+            { kanji: "水曜日", kana: "すいようび", vn: "Thứ 4" },
+            { kanji: "木曜日", kana: "もくようび", vn: "Thứ 5" },
+            { kanji: "金曜日", kana: "きんようび", vn: "Thứ 6" },
+            { kanji: "土曜日", kana: "どようび", vn: "Thứ 7" },
+            { kanji: "日曜日", kana: "にちようび", vn: "Chủ nhật" },
+            { kanji: "何曜日", kana: "なんようび", vn: "? (Thứ mấy)" },
+            { kanji: "一月", kana: "いちがつ", vn: "Tháng 1" },
+            { kanji: "二月", kana: "にがつ", vn: "Tháng 2" },
+            { kanji: "三月", kana: "さんがつ", vn: "Tháng 3" },
+            { kanji: "四月", kana: "しがつ (không dùng よんがつ)", vn: "Tháng 4" },
+            { kanji: "五月", kana: "ごがつ", vn: "Tháng 5" },
+            { kanji: "六月", kana: "ろくがつ", vn: "Tháng 6" },
+            { kanji: "七月", kana: "しちがつ (hoặc なながつ)", vn: "Tháng 7" },
+            { kanji: "八月", kana: "はちがつ", vn: "Tháng 8" },
+            { kanji: "九月", kana: "くがつ (không dùng きゅうがつ)", vn: "Tháng 9" },
+            { kanji: "十月", kana: "じゅうがつ", vn: "Tháng 10" },
+            { kanji: "十一月", kana: "じゅういちがつ", vn: "Tháng 11" },
+            { kanji: "十二月", kana: "じゅうにがつ", vn: "Tháng 12" },
+            { kanji: "何月", kana: "なんがつ", vn: "? (Tháng mấy)" },
+            { kanji: "一日", kana: "ついたち", vn: "Ngày 1" },
+            { kanji: "二日", kana: "ふつか", vn: "Ngày 2" },
+            { kanji: "三日", kana: "みっか", vn: "Ngày 3" },
+            { kanji: "四日", kana: "よっか", vn: "Ngày 4" },
+            { kanji: "五日", kana: "いつか", vn: "Ngày 5" },
+            { kanji: "六日", kana: "むいか", vn: "Ngày 6" },
+            { kanji: "七日", kana: "なのか", vn: "Ngày 7" },
+            { kanji: "八日", kana: "ようか", vn: "Ngày 8" },
+            { kanji: "九日", kana: "ここのか", vn: "Ngày 9" },
+            { kanji: "十日", kana: "とおか", vn: "Ngày 10" },
+            { kanji: "十一日", kana: "じゅういちにち", vn: "Ngày 11" },
+            { kanji: "十二日", kana: "じゅうににち", vn: "Ngày 12" },
+            { kanji: "十三日", kana: "じゅうさんにち", vn: "Ngày 13" },
+            { kanji: "十四日", kana: "じゅうよっか", vn: "Ngày 14" },
+            { kanji: "十五日", kana: "じゅうごにち", vn: "Ngày 15" },
+            { kanji: "十六日", kana: "じゅうろくにち", vn: "Ngày 16" },
+            { kanji: "十七日", kana: "じゅうしちにち", vn: "Ngày 17" },
+            { kanji: "十八日", kana: "じゅうはちにち", vn: "Ngày 18" },
+            { kanji: "十九日", kana: "じゅうくにち", vn: "Ngày 19" },
+            { kanji: "二十日", kana: "はつか", vn: "Ngày 20" },
+            { kanji: "二十一日", kana: "にじゅういちにち", vn: "Ngày 21" },
+            { kanji: "二十二日", kana: "にじゅうににち", vn: "Ngày 22" },
+            { kanji: "二十三日", kana: "にじゅうさんにち", vn: "Ngày 23" },
+            { kanji: "二十四日", kana: "にじゅうよっか", vn: "Ngày 24" },
+            { kanji: "二十五日", kana: "にじゅうごにち", vn: "Ngày 25" },
+            { kanji: "二十六日", kana: "にじゅうろくにち", vn: "Ngày 26" },
+            { kanji: "二十七日", kana: "にじゅうしちにち", vn: "Ngày 27" },
+            { kanji: "二十八日", kana: "にじゅうはちにち", vn: "Ngày 28" },
+            { kanji: "二十九日", kana: "にじゅうくにち", vn: "Ngày 29" },
+            { kanji: "三十日", kana: "さんじゅうにち", vn: "Ngày 30" },
+            { kanji: "三十一日", kana: "さんじゅういちにち", vn: "Ngày 31" },
+            { kanji: "何日", kana: "なんにち", vn: "? (Ngày mấy)" }
+        ];
+
+        const grammarPoints = [
+            {
+                title: "1. Động từ: Phân nhóm & Thể ます",
+                content: `
+                    <div class="space-y-5 text-[15px] h-full">
+                        <p class="text-slate-700 leading-relaxed"><strong>Động từ tiếng Nhật chia làm 3 nhóm:</strong></p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                            <li><strong>Nhóm 1:</strong> Kết thúc bằng hàng う (u) <br><span class="text-sm text-slate-500">(VD: あう, はなす, きく)</span></li>
+                            <li><strong>Nhóm 2:</strong> Kết thúc bằng る (ru), trước る là cột E hoặc I <br><span class="text-sm text-slate-500">(VD: たべる, みる, おきる)</span></li>
+                            <li><strong>Nhóm 3:</strong> Bất quy tắc: する (làm) và くる (đến).</li>
+                        </ul>
+                        <div class="mt-6 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-arrow-right-arrow-left"></i> Cách chia Thể ます (Lịch sự):</p>
+                            <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                                <li><strong>Nhóm 1:</strong> Đuôi cột [う] đổi thành cột [い] + ます <span class="text-indigo-600 font-semibold">(きく ➔ ききます)</span></li>
+                                <li><strong>Nhóm 2:</strong> Bỏ る + ます <span class="text-indigo-600 font-semibold">(たべる ➔ たべます)</span></li>
+                                <li><strong>Nhóm 3:</strong> する ➔ します, くる ➔ きます</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6">
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-clock"></i> Các thì của động từ Thể ます:</p>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                                <table class="min-w-full text-left bg-white">
+                                    <tbody>
+                                        <tr class="border-b border-slate-100"><td class="p-4 bg-slate-50 font-semibold w-1/3 text-slate-700">Hiện tại / Tương lai</td><td class="p-4 text-slate-700">～ます <span class="text-xs text-slate-400 block">(Khẳng định)</span></td><td class="p-4 text-slate-700 border-l border-slate-100">～ません <span class="text-xs text-slate-400 block">(Phủ định)</span></td></tr>
+                                        <tr class="border-b border-slate-100"><td class="p-4 bg-slate-50 font-semibold text-slate-700">Quá khứ</td><td class="p-4 text-slate-700">～ました <span class="text-xs text-slate-400 block">(Khẳng định)</span></td><td class="p-4 text-slate-700 border-l border-slate-100">～ませんでした <span class="text-xs text-slate-400 block">(Phủ định)</span></td></tr>
+                                        <tr><td class="p-4 bg-slate-50 font-semibold text-slate-700">Rủ rê / Đề nghị</td><td class="p-4 text-slate-700">～ましょう <span class="text-xs text-slate-400 block">(Cùng làm đi)</span></td><td class="p-4 text-slate-700 border-l border-slate-100">～ませんか <span class="text-xs text-slate-400 block">(Làm không?)</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "2. Động từ: Thể Phủ định (ない) & Cấu trúc",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div>
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-wand-magic-sparkles"></i> Cách chia Thể ない:</p>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                                <table class="min-w-full text-left bg-white">
+                                    <thead class="bg-indigo-50 border-b border-indigo-100">
+                                        <tr><th class="p-3 text-indigo-900 font-bold">Nhóm</th><th class="p-3 text-indigo-900 font-bold">Quy tắc (Bỏ ます)</th><th class="p-3 text-indigo-900 font-bold">Ví dụ</th></tr>
+                                    </thead>
+                                    <tbody class="text-slate-700">
+                                        <tr class="border-b border-slate-100"><td class="p-4 font-semibold">Nhóm 1</td><td class="p-4 leading-relaxed">Đổi cột [i] thành cột [a] + ない<br/><span class="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded mt-1 inline-block">Đuôi い đổi thành わ + ない</span></td><td class="p-4">いか<strong>ない</strong>, あわ<strong>ない</strong><br/><em class="text-red-500 text-sm mt-1 block">Bất quy tắc: あり(ます) ➔ ない</em></td></tr>
+                                        <tr class="border-b border-slate-100 bg-slate-50/50"><td class="p-4 font-semibold">Nhóm 2</td><td class="p-4">Bỏ ます/る + ない</td><td class="p-4">おしえ<strong>ない</strong>, み<strong>ない</strong></td></tr>
+                                        <tr><td class="p-4 font-semibold">Nhóm 3</td><td class="p-4">します ➔ しない<br/>きます ➔ こない</td><td class="p-4">べんきょう<strong>しない</strong></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-puzzle-piece"></i> Các cấu trúc với Thể ない:</p>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-slate-800">1. ～ないでください: <span class="font-normal text-slate-600">Đừng / Xin đừng...</span></p>
+                                <p class="text-slate-600 pl-4 mt-2 border-l-4 border-indigo-400 bg-slate-50 py-2 rounded-r-lg">VD: ここで しゃしんを とらないでください。 <br><span class="text-sm text-slate-500">(Đừng chụp ảnh ở đây)</span></p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-slate-800">2. ～なければならない / なくてはいけない: <span class="font-normal text-slate-600">Phải làm gì đó (Bắt buộc)</span></p>
+                                <p class="text-slate-600 pl-4 mt-2 border-l-4 border-indigo-400 bg-slate-50 py-2 rounded-r-lg">VD: くすりを のまなければなりません。 <br><span class="text-sm text-slate-500">(Phải uống thuốc)</span></p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-slate-800">3. ～なくてもいいです: <span class="font-normal text-slate-600">Không cần làm cũng được</span></p>
+                                <p class="text-slate-600 pl-4 mt-2 border-l-4 border-indigo-400 bg-slate-50 py-2 rounded-r-lg">VD: あした がっこうに いかなくてもいいです。 <br><span class="text-sm text-slate-500">(Mai không cần đến trường cũng được)</span></p>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "3. Động từ: Thể て & Các cấu trúc",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-shuffle"></i> Cách chia Thể て (Tương tự Thể た):</p>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li><strong>Nhóm 1:</strong> 
+                                    <span class="inline-block bg-slate-100 px-2 py-1 rounded text-sm mt-1">す ➔ して</span>
+                                    <span class="inline-block bg-slate-100 px-2 py-1 rounded text-sm mt-1">く ➔ いて</span>
+                                    <span class="inline-block bg-slate-100 px-2 py-1 rounded text-sm mt-1">ぐ ➔ いで</span>
+                                    <span class="inline-block bg-slate-100 px-2 py-1 rounded text-sm mt-1">む,ぶ,ぬ ➔ んで</span>
+                                    <span class="inline-block bg-slate-100 px-2 py-1 rounded text-sm mt-1">う,つ,る ➔ って</span>
+                                    <div class="text-sm text-red-500 mt-1 italic">Ngoại lệ: いく ➔ いって</div>
+                                </li>
+                                <li><strong>Nhóm 2:</strong> Bỏ る + て <span class="text-indigo-600 font-semibold">(VD: たべて)</span></li>
+                                <li><strong>Nhóm 3:</strong> する ➔ して, くる ➔ きて</li>
+                            </ul>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">1. ～ている / ています</p>
+                                <p class="text-sm text-indigo-600 mb-2">Đang diễn ra</p>
+                                <p class="text-slate-600 text-sm">VD: わたしは ほんを よんでいます。 <br>(Tôi đang đọc sách)</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">2. まだ ～ていません</p>
+                                <p class="text-sm text-indigo-600 mb-2">Vẫn chưa làm</p>
+                                <p class="text-slate-600 text-sm">VD: あさごはんを まだ たべていません。 <br>(Vẫn chưa ăn sáng)</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">3. ～てください</p>
+                                <p class="text-sm text-indigo-600 mb-2">Hãy làm...</p>
+                                <p class="text-slate-600 text-sm">VD: ちょっと まってください。 <br>(Hãy chờ một chút)</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">4. ～てもいいですか</p>
+                                <p class="text-sm text-indigo-600 mb-2">Xin phép (Làm... có được không?)</p>
+                                <p class="text-slate-600 text-sm">VD: すわっても いいですか。 <br>(Tôi ngồi đây được không?)</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">5. ～てはいけません</p>
+                                <p class="text-sm text-red-500 mb-2">Cấm / Không được phép</p>
+                                <p class="text-slate-600 text-sm">VD: たばこを すってはいけません。 <br>(Cấm hút thuốc)</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                                <p class="font-bold text-slate-800">6. ～て、～ / ～てから、～</p>
+                                <p class="text-sm text-indigo-600 mb-2">Trình tự: (rồi) / (sau khi)</p>
+                                <p class="text-slate-600 text-sm">VD: ごはんを たべて、うちにかえります。 <br>(Ăn rồi về nhà)</p>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "4. Động từ: Thể た & Các cấu trúc",
+                content: `
+                    <div class="space-y-5 text-[15px]">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm text-slate-700 leading-relaxed">
+                            <p>Thể <strong class="text-indigo-600 text-lg">た</strong> dùng để diễn đạt hành động trong quá khứ. Quy tắc chia hoàn toàn giống Thể <strong class="text-indigo-600 text-lg">て</strong>, bạn chỉ cần thay <code class="bg-slate-100 px-1 rounded text-pink-500">て/で</code> bằng <code class="bg-slate-100 px-1 rounded text-pink-500">た/だ</code>.</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100 shadow-sm space-y-6">
+                            <div>
+                                <p class="font-bold text-indigo-900 text-lg flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> 1. ～たことがあります / ないです</p>
+                                <p class="text-sm text-slate-500 mt-1 mb-3 ml-7">Ý nghĩa: Đã từng / Chưa từng làm gì</p>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg border border-indigo-50 shadow-sm ml-7">
+                                        <p class="text-slate-800 font-medium">にほんへ いったことがあります。</p>
+                                        <p class="text-sm text-slate-500">(Tôi đã từng đến Nhật)</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-indigo-50 shadow-sm ml-7">
+                                        <p class="text-slate-800 font-medium">すしを たべたことがありません。</p>
+                                        <p class="text-sm text-slate-500">(Tôi chưa từng ăn sushi)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="h-px bg-indigo-100 w-full"></div>
+                            
+                            <div>
+                                <p class="font-bold text-indigo-900 text-lg flex items-center gap-2"><i class="fa-solid fa-list-ul text-indigo-500"></i> 2. ～たり…～たりする</p>
+                                <p class="text-sm text-slate-500 mt-1 mb-3 ml-7">Ý nghĩa: Nêu ví dụ hành động luân phiên (làm A, làm B...)</p>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg border border-indigo-50 shadow-sm ml-7">
+                                        <p class="text-slate-800 font-medium">ほんを よんだり、テレビを みたり しています。</p>
+                                        <p class="text-sm text-slate-500">(Tôi thường đọc sách, xem TV...)</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-indigo-50 shadow-sm ml-7">
+                                        <p class="text-slate-800 font-medium">あめが ふったり、やんだり しています。</p>
+                                        <p class="text-sm text-slate-500">(Trời cứ mưa rồi lại tạnh...)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "5. Động từ Cho / Nhận (あげます, もらいます...)",
+                content: `
+                    <div class="space-y-5 text-[15px]">
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-rose-50 p-4 border-b border-rose-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 font-bold">1</div>
+                                <h4 class="font-bold text-rose-900 text-lg">あげます (Cho, tặng)</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3 bg-slate-50 p-2 rounded inline-block">[Người A] は [Người B] に [Danh từ] を あげます。</p>
+                                <p class="text-slate-600 pl-4 border-l-4 border-rose-300 bg-rose-50/30 py-2 rounded-r-lg">VD: わたしは きむらさんに かさを あげます。 <br><span class="text-sm text-slate-500">(Tôi đưa ô cho anh Kimura)</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-blue-50 p-4 border-b border-blue-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 font-bold">2</div>
+                                <h4 class="font-bold text-blue-900 text-lg">もらいます (Nhận)</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3 bg-slate-50 p-2 rounded inline-block">[Người B] は [Người A] に [Danh từ] を もらいます。</p>
+                                <p class="text-slate-600 pl-4 border-l-4 border-blue-300 bg-blue-50/30 py-2 rounded-r-lg">VD: わたしは はやしさんに かさを もらいました。 <br><span class="text-sm text-slate-500">(Tôi đã nhận ô từ anh Hayashi)</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-emerald-50 p-4 border-b border-emerald-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold">3</div>
+                                <h4 class="font-bold text-emerald-900 text-lg">くれます (Ai đó cho mình)</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3 bg-slate-50 p-2 rounded inline-block">[Người nào đó] は [わたし] に [Danh từ] を くれます。</p>
+                                <p class="text-slate-600 pl-4 border-l-4 border-emerald-300 bg-emerald-50/30 py-2 rounded-r-lg">VD: はやしさんは わたしに かさを くれました。 <br><span class="text-sm text-slate-500">(Anh Hayashi đã cho tôi ô)</span></p>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "6. Tính từ (い & な): Cách chia & Sử dụng",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div>
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-regular fa-calendar"></i> 1. Cách chia Thì của Tính từ</p>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                                <table class="min-w-full text-left bg-white">
+                                    <thead class="bg-indigo-50 border-b border-indigo-100">
+                                        <tr><th class="p-3 text-indigo-900 font-bold w-1/4">Thì</th><th class="p-3 text-indigo-900 font-bold w-1/3">Tính từ đuôi い</th><th class="p-3 text-indigo-900 font-bold w-1/3">Tính từ đuôi な</th></tr>
+                                    </thead>
+                                    <tbody class="text-slate-700">
+                                        <tr class="border-b border-slate-100"><td class="p-4 bg-slate-50 font-semibold">Hiện tại</td><td class="p-4">たかい <span class="text-slate-400">(です)</span></td><td class="p-4">しずか <span class="text-indigo-600 font-medium">だ / です</span></td></tr>
+                                        <tr class="border-b border-slate-100"><td class="p-4 bg-slate-50 font-semibold">HT Phủ định</td><td class="p-4">たか<strong class="text-rose-500">くない</strong> <span class="text-slate-400">(です)</span></td><td class="p-4">しずか <strong class="text-rose-500">じゃない / ではありません</strong></td></tr>
+                                        <tr class="border-b border-slate-100"><td class="p-4 bg-slate-50 font-semibold">Quá khứ</td><td class="p-4">たか<strong class="text-indigo-600">かった</strong> <span class="text-slate-400">(です)</span></td><td class="p-4">しずか <strong class="text-indigo-600">だった / でした</strong></td></tr>
+                                        <tr><td class="p-4 bg-slate-50 font-semibold">QK Phủ định</td><td class="p-4">たか<strong class="text-rose-500">くなかった</strong> <span class="text-slate-400">(です)</span></td><td class="p-4">しずか <strong class="text-rose-500">じゃなかった / ではありませんでした</strong></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-bold text-indigo-700 mb-3"><i class="fa-solid fa-shapes"></i> 2. Các cấu trúc với Tính từ</p>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-indigo-300 transition-colors">
+                                    <p class="font-bold text-slate-800 text-sm mb-2 uppercase tracking-wide">Bổ nghĩa Danh từ</p>
+                                    <p class="text-sm text-slate-600 mb-3">Giữ nguyên い / な + Danh từ</p>
+                                    <div class="bg-slate-50 p-2 rounded text-sm text-slate-700">
+                                        VD: おいしい ケーキ<br><span class="text-slate-500">(Bánh ngon)</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-indigo-300 transition-colors">
+                                    <p class="font-bold text-slate-800 text-sm mb-2 uppercase tracking-wide">Trở thành Phó từ</p>
+                                    <p class="text-sm text-slate-600 mb-3">Đổi い ➔ <span class="font-bold text-indigo-600">く</span> / な ➔ <span class="font-bold text-indigo-600">に</span> + Động từ</p>
+                                    <div class="bg-slate-50 p-2 rounded text-sm text-slate-700">
+                                        VD: はやく たべます<br><span class="text-slate-500">(Ăn nhanh)</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-indigo-300 transition-colors">
+                                    <p class="font-bold text-slate-800 text-sm mb-2 uppercase tracking-wide">Trở nên (~なる)</p>
+                                    <p class="text-sm text-slate-600 mb-3">Đổi い ➔ <span class="font-bold text-indigo-600">く</span> / な ➔ <span class="font-bold text-indigo-600">に</span> + なる</p>
+                                    <div class="bg-slate-50 p-2 rounded text-sm text-slate-700">
+                                        VD: 大きく なりました<br><span class="text-slate-500">(Đã trở nên lớn)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "7. Sự tồn tại (あります / います)",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-indigo-50 p-4 border-b border-indigo-100">
+                                <p class="font-bold text-indigo-900 text-lg flex items-center gap-2"><i class="fa-solid fa-location-dot text-indigo-500"></i> Cấu trúc 1: Có [vật/người] ở [địa điểm]</p>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="bg-slate-50 border border-slate-200 p-3 rounded-lg text-slate-800 font-medium inline-block shadow-sm">
+                                    [Địa điểm / Vị trí] に [Danh từ] が あります/います。
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div class="border border-slate-100 rounded-lg p-3 bg-white shadow-sm">
+                                        <p class="font-bold text-indigo-600 mb-1">あります</p>
+                                        <p class="text-sm text-slate-500 mb-2">Dùng cho đồ vật, sự vật.</p>
+                                        <p class="text-sm text-slate-700">VD: テーブルに ほんが あります。<br>(Có cuốn sách trên bàn)</p>
+                                    </div>
+                                    <div class="border border-slate-100 rounded-lg p-3 bg-white shadow-sm">
+                                        <p class="font-bold text-rose-500 mb-1">います</p>
+                                        <p class="text-sm text-slate-500 mb-2">Dùng cho người, động vật.</p>
+                                        <p class="text-sm text-slate-700">VD: きょうしつに せんせいが います。<br>(Có thầy giáo trong phòng)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-blue-50 p-4 border-b border-blue-100">
+                                <p class="font-bold text-blue-900 text-lg flex items-center gap-2"><i class="fa-solid fa-thumbtack text-blue-500"></i> Cấu trúc 2: Nhấn mạnh chủ ngữ</p>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="bg-slate-50 border border-slate-200 p-3 rounded-lg text-slate-800 font-medium inline-block shadow-sm">
+                                    [Danh từ] は [Địa điểm / Vị trí] に あります/います。
+                                </p>
+                                <div class="space-y-3">
+                                    <div class="border-l-4 border-indigo-400 pl-4 py-1 bg-slate-50 rounded-r-lg">
+                                        <p class="text-slate-800 font-medium">ほんは テーブルに あります。</p>
+                                        <p class="text-sm text-slate-500">(Cuốn sách thì ở trên bàn)</p>
+                                    </div>
+                                    <div class="border-l-4 border-rose-400 pl-4 py-1 bg-slate-50 rounded-r-lg">
+                                        <p class="text-slate-800 font-medium">せんせいは きょうしつに います。</p>
+                                        <p class="text-sm text-slate-500">(Thầy giáo thì ở trong phòng học)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "8. Mong muốn, Sở thích & Năng lực",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-indigo-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-heart text-rose-500"></i> 1. Thể hiện mong muốn</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-1 text-lg">~たいです</p>
+                                    <p class="text-sm text-slate-500 mb-3">Muốn làm gì (Bỏ ます + たい)</p>
+                                    <p class="text-slate-700 font-medium">にほんに いきたいです。</p>
+                                    <p class="text-sm text-slate-500">(Tôi muốn đi Nhật)</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-1 text-lg">~が ほしいです</p>
+                                    <p class="text-sm text-slate-500 mb-3">Muốn cái gì (Dùng với Danh từ)</p>
+                                    <p class="text-slate-700 font-medium">くるまが ほしいです。</p>
+                                    <p class="text-sm text-slate-500">(Tôi muốn có ô tô)</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-rose-50 text-rose-700 text-sm p-3 rounded flex gap-2">
+                                <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                                <p>Lưu ý: Không dùng ~たい / ほしい để nói trực tiếp về mong muốn của người thứ 3 hoặc hỏi người lớn tuổi.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-indigo-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-star text-yellow-500"></i> 2. Sở thích & Năng lực <span class="text-sm text-slate-500 font-normal">(Đi với trợ từ が)</span></p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-1 text-lg">~が すき / きらい</p>
+                                    <p class="text-sm text-slate-500 mb-3">Thích / Ghét</p>
+                                    <p class="text-slate-700 font-medium">うたうのが すきです。</p>
+                                    <p class="text-sm text-slate-500">(Thích hát - Dùng V-ru + の)</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-1 text-lg">~が じょうず / へた</p>
+                                    <p class="text-sm text-slate-500 mb-3">Giỏi / Kém</p>
+                                    <p class="text-slate-700 font-medium">えいごが じょうずです。</p>
+                                    <p class="text-sm text-slate-500">(Giỏi tiếng Anh - Dùng với Danh từ)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "9. Đếm số lượng (Trợ từ đếm - 助数詞)",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-5 rounded-xl border border-indigo-100 shadow-sm">
+                            <p class="font-bold text-slate-800 mb-2">Cấu trúc chuẩn:</p>
+                            <p class="bg-white px-4 py-2 rounded shadow-sm inline-block font-medium text-indigo-900 border border-indigo-50">
+                                [Danh từ] が/を + Số đếm + Trợ từ đếm + Động từ.
+                            </p>
+                            <p class="text-slate-600 mt-3 pl-2 border-l-2 border-indigo-300">VD: ボールペンを <span class="font-bold text-indigo-600">２本</span> かいました。 (Tôi mua 2 cái bút bi)</p>
+                        </div>
+                        
+                        <div>
+                            <p class="font-bold text-indigo-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-hashtag text-indigo-500"></i> Các Trợ từ đếm (助数詞) thông dụng:</p>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-slate-700">
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">人 <span class="text-sm text-slate-400 font-normal">(にん)</span></p><p class="text-sm">Người <span class="text-xs text-slate-400 block mt-1">(1 người: ひとり, 2 người: ふたり)</span></p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">本 <span class="text-sm text-slate-400 font-normal">(ほん/ぼん)</span></p><p class="text-sm">Vật dài (Bút, chai...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">枚 <span class="text-sm text-slate-400 font-normal">(まい)</span></p><p class="text-sm">Vật mỏng (Giấy, áo...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">冊 <span class="text-sm text-slate-400 font-normal">(さつ)</span></p><p class="text-sm">Cuốn, quyển (Sách...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">匹 <span class="text-sm text-slate-400 font-normal">(ひき/ぴき)</span></p><p class="text-sm">Vật nuôi nhỏ (Chó...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">頭 <span class="text-sm text-slate-400 font-normal">(とう)</span></p><p class="text-sm">Động vật to (Bò, voi...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">個 <span class="text-sm text-slate-400 font-normal">(こ)</span></p><p class="text-sm">Vật nhỏ (Trứng, táo...)</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">台 <span class="text-sm text-slate-400 font-normal">(だい)</span></p><p class="text-sm">Máy móc, Xe cộ</p></div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm hover:border-indigo-300 transition-colors"><p class="font-bold text-indigo-600 text-lg">杯 <span class="text-sm text-slate-400 font-normal">(はい/ばい)</span></p><p class="text-sm">Cốc, ly (Nước)</p></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border-l-4 border-indigo-500 shadow-sm">
+                            <p class="font-bold text-indigo-800 mb-2">Cách đếm chung: つ</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">Dùng để đếm vật dụng chung chung, hoặc khi không nhớ trợ từ: (1: ひとつ, 2: ふたつ, 3: みっつ... 10: とお, Bao nhiêu: いくつ). <span class="font-medium text-slate-800">Từ 11 trở lên dùng số đếm bình thường không cần つ.</span></p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "10. Mệnh đề bổ nghĩa cho Danh từ",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                            <p class="text-slate-700 leading-relaxed mb-4">Dùng để mô tả chi tiết hơn cho một danh từ bằng cả một câu hoặc một hành động.</p>
+                            
+                            <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-6">
+                                <p class="font-bold text-indigo-900 mb-2"><i class="fa-solid fa-wand-magic"></i> Quy tắc chuyển đổi:</p>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                                    <li>Mệnh đề trước danh từ phải được đưa về <strong>Thể thông thường (普通形)</strong> (Thể Từ điển, ない, た, なかった).</li>
+                                    <li>Trong mệnh đề phụ bổ nghĩa, trợ từ <strong>は</strong> được đổi thành <strong>が</strong> hoặc <strong>の</strong>.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="border border-slate-200 p-4 rounded-lg hover:border-indigo-300 transition-colors">
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ví dụ 1 (Ghép 2 câu)</p>
+                                    <p class="text-slate-600 text-sm mb-2">これは チョコレートです。ハワイでかいました。<br><span class="italic">(Đây là socola. Tôi mua ở Hawaii)</span></p>
+                                    <p class="font-bold text-indigo-700 flex items-start gap-2">
+                                        <i class="fa-solid fa-arrow-turn-down transform -rotate-90 mt-1"></i> 
+                                        これは ハワイで かった チョコレートです。
+                                    </p>
+                                </div>
+                                
+                                <div class="border border-slate-200 p-4 rounded-lg hover:border-indigo-300 transition-colors">
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ví dụ 2 (Đổi は thành が)</p>
+                                    <p class="text-slate-600 text-sm mb-2">わたしは つくりました。<br><span class="italic">(Tôi đã nấu)</span></p>
+                                    <p class="font-bold text-indigo-700 flex items-start gap-2">
+                                        <i class="fa-solid fa-arrow-turn-down transform -rotate-90 mt-1"></i> 
+                                        わたしが つくった りょうりは どうですか。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "11. Mẫu câu So sánh (より, ほうが...)",
+                content: `
+                    <div class="space-y-4 text-[15px]">
+                        <div class="bg-white border-l-4 border-indigo-500 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="bg-indigo-100 text-indigo-700 w-8 h-8 rounded flex items-center justify-center font-bold">1</div>
+                                <p class="font-bold text-slate-800 text-lg">So sánh hơn: A hơn B</p>
+                            </div>
+                            <p class="text-lg font-bold text-indigo-600 my-3 bg-slate-50 py-2 px-3 rounded inline-block">A は B より ~です。</p>
+                            <p class="text-slate-600 text-sm mt-1">VD: くるまは じてんしゃより はやいです。 <br><span class="text-slate-500">(Ô tô thì nhanh hơn xe đạp)</span></p>
+                        </div>
+                        
+                        <div class="bg-white border-l-4 border-rose-400 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="bg-rose-100 text-rose-700 w-8 h-8 rounded flex items-center justify-center font-bold">2</div>
+                                <p class="font-bold text-slate-800 text-lg">So sánh hơn: So với B thì A hơn</p>
+                            </div>
+                            <p class="text-lg font-bold text-rose-500 my-3 bg-slate-50 py-2 px-3 rounded inline-block">B より A のほうが ~です。</p>
+                            <p class="text-slate-600 text-sm mt-1">VD: じてんしゃより くるまのほうが はやいです。 <br><span class="text-slate-500">(So với xe đạp thì ô tô nhanh hơn)</span></p>
+                        </div>
+                        
+                        <div class="bg-white border-l-4 border-emerald-400 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="bg-emerald-100 text-emerald-700 w-8 h-8 rounded flex items-center justify-center font-bold">3</div>
+                                <p class="font-bold text-slate-800 text-lg">So sánh nhất</p>
+                            </div>
+                            <p class="text-lg font-bold text-emerald-600 my-3 bg-slate-50 py-2 px-3 rounded inline-block">[Phạm vi] のなかで [A] が いちばん ~です。</p>
+                            <p class="text-slate-600 text-sm mt-1">VD: ともだちのなかで さくらさんが いちばん せがたかいです。 <br><span class="text-slate-500">(Trong nhóm bạn, Sakura là người cao nhất)</span></p>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "12. Thời gian (まえ / あと) & Nguyên nhân",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-indigo-800 text-lg mb-4 flex items-center gap-2"><i class="fa-regular fa-clock text-indigo-500"></i> 1. Thời gian: Trước khi / Sau khi</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-2 text-lg">~まえに <span class="text-sm font-normal text-slate-500">(Trước khi)</span></p>
+                                    <p class="text-sm text-slate-600 font-mono bg-white px-2 py-1 rounded border border-slate-100 mb-3 inline-block">[N の] hoặc [V-ru]</p>
+                                    <p class="text-slate-700 text-sm font-medium">たべるまえに てを あらいます。</p>
+                                    <p class="text-xs text-slate-500 mt-1">(Rửa tay trước khi ăn)</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                                    <p class="font-bold text-indigo-600 mb-2 text-lg">~あとで <span class="text-sm font-normal text-slate-500">(Sau khi)</span></p>
+                                    <p class="text-sm text-slate-600 font-mono bg-white px-2 py-1 rounded border border-slate-100 mb-3 inline-block">[N の] hoặc [V-ta]</p>
+                                    <p class="text-slate-700 text-sm font-medium">しごとのあとで のみにいきます。</p>
+                                    <p class="text-xs text-slate-500 mt-1">(Đi nhậu sau giờ làm việc)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-indigo-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info text-indigo-500"></i> 2. Nguyên nhân: Vì ~ nên ~</p>
+                            <div class="space-y-4">
+                                <div class="border-l-4 border-emerald-400 bg-emerald-50/30 p-4 rounded-r-lg">
+                                    <p class="font-bold text-emerald-700 text-lg mb-1">~ので</p>
+                                    <p class="text-sm text-slate-500 mb-2">Cách nói giải thích nguyên nhân khách quan, nhẹ nhàng.</p>
+                                    <p class="text-slate-700 font-medium">ねつがあるので やすみます。 <span class="text-sm text-slate-500 font-normal">(Vì bị sốt nên tôi nghỉ)</span></p>
+                                </div>
+                                <div class="border-l-4 border-rose-400 bg-rose-50/30 p-4 rounded-r-lg">
+                                    <p class="font-bold text-rose-700 text-lg mb-1">~から</p>
+                                    <p class="text-sm text-slate-500 mb-2">Cách nói chủ quan, vế sau thường là nhờ vả, mệnh lệnh hoặc ý chí.</p>
+                                    <p class="text-slate-700 font-medium">あついから でかけません。 <span class="text-sm text-slate-500 font-normal">(Vì nóng nên tôi không ra ngoài)</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "13. Giới hạn, Suy đoán & Phó từ",
+                content: `
+                    <div class="space-y-4 text-[15px]">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <!-- Giới hạn -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-indigo-800 text-lg mb-3">1. Từ chỉ giới hạn (Chỉ)</p>
+                                <ul class="space-y-3">
+                                    <li class="bg-slate-50 p-3 rounded text-sm">
+                                        <p class="font-bold text-indigo-600 mb-1">~だけ <span class="font-normal text-slate-500">(+ Khẳng định)</span></p>
+                                        <p class="text-slate-700">千円だけ あります。<br><span class="text-slate-500">(Chỉ có 1000 yên)</span></p>
+                                    </li>
+                                    <li class="bg-slate-50 p-3 rounded text-sm">
+                                        <p class="font-bold text-rose-500 mb-1">~しか <span class="font-normal text-slate-500">(+ Phủ định)</span></p>
+                                        <p class="text-slate-700">千円しか ありません。<br><span class="text-slate-500">(Ngoài 1000 yên ra thì không còn gì)</span></p>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Suy đoán -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-indigo-800 text-lg mb-3">2. Suy đoán (~でしょう)</p>
+                                <p class="text-sm text-slate-500 mb-4">Thể hiện sự suy đoán "Chắc là...", hoặc hỏi xác nhận "Đúng không?".</p>
+                                <ul class="space-y-3">
+                                    <li class="border-l-2 border-indigo-300 pl-3">
+                                        <p class="text-slate-700 text-sm font-medium">あしたは はれるでしょう。</p>
+                                        <p class="text-slate-500 text-xs">(Mai chắc là sẽ nắng)</p>
+                                    </li>
+                                    <li class="border-l-2 border-indigo-300 pl-3">
+                                        <p class="text-slate-700 text-sm font-medium">このもんだいは かんたんでしょう？</p>
+                                        <p class="text-slate-500 text-xs">(Câu này dễ nhỉ?)</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <!-- Nhượng bộ -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-indigo-800 text-lg mb-3">3. Mệnh đề nhượng bộ (~が / ~けど)</p>
+                                <p class="text-sm text-slate-500 mb-4">Nghĩa là "Tuy... nhưng", hoặc dùng để mào đầu trước khi nhờ vả.</p>
+                                <ul class="space-y-3">
+                                    <li class="border-l-2 border-indigo-300 pl-3">
+                                        <p class="text-slate-700 text-sm font-medium">やすいですが、おいしいです。</p>
+                                        <p class="text-slate-500 text-xs">(Tuy rẻ nhưng ngon)</p>
+                                    </li>
+                                    <li class="border-l-2 border-indigo-300 pl-3">
+                                        <p class="text-slate-700 text-sm font-medium">すみませんが、えきは どこですか。</p>
+                                        <p class="text-slate-500 text-xs">(Xin lỗi, cho hỏi ga ở đâu ạ?)</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Phó từ phủ định -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                <p class="font-bold text-indigo-800 text-lg mb-3">4. Phó từ đi với Phủ định</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-xmark text-rose-400 mt-1 text-xs"></i>
+                                        <div>
+                                            <p class="text-slate-700 text-sm font-bold">ぜんぜん ~ない: <span class="font-normal text-slate-500">Hoàn toàn không</span></p>
+                                            <p class="text-slate-500 text-xs">VD: ぜんぜん わかりません。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-minus text-orange-400 mt-1 text-xs"></i>
+                                        <div>
+                                            <p class="text-slate-700 text-sm font-bold">あまり ~ない: <span class="font-normal text-slate-500">Không... lắm</span></p>
+                                            <p class="text-slate-500 text-xs">VD: あまり すきじゃありません。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-clock text-blue-400 mt-1 text-xs"></i>
+                                        <div>
+                                            <p class="text-slate-700 text-sm font-bold">なかなか ~ない: <span class="font-normal text-slate-500">Mãi mà không</span></p>
+                                            <p class="text-slate-500 text-xs">VD: バスが なかなか こない。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "14. Phân biệt こ、そ、あ、ど (Đại từ chỉ định)",
+                content: `
+                    <div class="space-y-4">
+                        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                            <table class="min-w-full text-left text-sm bg-white">
+                                <thead class="bg-indigo-50 border-b border-indigo-100">
+                                    <tr>
+                                        <th class="p-4 text-indigo-900 font-bold border-r border-indigo-100"></th>
+                                        <th class="p-4 text-indigo-900 font-bold text-center border-r border-indigo-100">こ <br><span class="text-xs font-normal text-slate-500">(Gần người nói)</span></th>
+                                        <th class="p-4 text-indigo-900 font-bold text-center border-r border-indigo-100">そ <br><span class="text-xs font-normal text-slate-500">(Gần người nghe)</span></th>
+                                        <th class="p-4 text-indigo-900 font-bold text-center border-r border-indigo-100">あ <br><span class="text-xs font-normal text-slate-500">(Xa cả hai)</span></th>
+                                        <th class="p-4 text-indigo-900 font-bold text-center">ど <br><span class="text-xs font-normal text-slate-500">(Nghi vấn)</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-700">
+                                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                        <td class="p-4 font-bold bg-slate-50 border-r border-slate-200">Đại từ</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">これ <span class="text-xs text-slate-400 block">Cái này</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">それ <span class="text-xs text-slate-400 block">Cái đó</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">あれ <span class="text-xs text-slate-400 block">Cái kia</span></td>
+                                        <td class="p-4 text-center font-medium">どれ <span class="text-xs text-slate-400 block">Cái nào</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                        <td class="p-4 font-bold bg-slate-50 border-r border-slate-200">+ Danh từ</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">この + N <span class="text-xs text-slate-400 block">N này</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">その + N <span class="text-xs text-slate-400 block">N đó</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">あの + N <span class="text-xs text-slate-400 block">N kia</span></td>
+                                        <td class="p-4 text-center font-medium">どの + N <span class="text-xs text-slate-400 block">N nào</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                        <td class="p-4 font-bold bg-slate-50 border-r border-slate-200">Hướng</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">こっち <span class="text-xs text-slate-400 block">Đằng này</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">そっち <span class="text-xs text-slate-400 block">Phía đó</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">あっち <span class="text-xs text-slate-400 block">Phía kia</span></td>
+                                        <td class="p-4 text-center font-medium">どっち <span class="text-xs text-slate-400 block">Hướng nào</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                        <td class="p-4 font-bold bg-slate-50 border-r border-slate-200">Địa điểm</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">ここ <span class="text-xs text-slate-400 block">Ở đây</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">そこ <span class="text-xs text-slate-400 block">Ở đó</span></td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">あそこ <span class="text-xs text-slate-400 block">Ở đằng kia</span></td>
+                                        <td class="p-4 text-center font-medium">どこ <span class="text-xs text-slate-400 block">Ở đâu</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-4 font-bold bg-slate-50 border-r border-slate-200">Lịch sự</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">こちら</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">そちら</td>
+                                        <td class="p-4 text-center border-r border-slate-100 font-medium">あちら</td>
+                                        <td class="p-4 text-center font-medium">どちら</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "15. Phân biệt Trợ từ に và で (Địa điểm)",
+                content: `
+                    <div class="space-y-6 text-[15px]">
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-indigo-50 p-4 border-b border-indigo-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold"><i class="fa-solid fa-person-running"></i></div>
+                                <h4 class="font-bold text-indigo-900 text-lg">1. [Địa điểm] + で</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3">Nơi diễn ra một hành động cụ thể.</p>
+                                <div class="space-y-2">
+                                    <p class="text-slate-600 pl-4 border-l-4 border-indigo-300 bg-slate-50 py-2 rounded-r-lg">VD: がっこうで べんきょうします。 <span class="text-sm text-slate-500">(Học ở trường)</span></p>
+                                    <p class="text-slate-600 pl-4 border-l-4 border-indigo-300 bg-slate-50 py-2 rounded-r-lg">VD: うちで テレビを みています。 <span class="text-sm text-slate-500">(Đang xem tivi ở nhà)</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-rose-50 p-4 border-b border-rose-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 font-bold"><i class="fa-solid fa-arrow-right"></i></div>
+                                <h4 class="font-bold text-rose-900 text-lg">2. [Địa điểm] + に (Hướng đi)</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3">Đích đến của hành động (Đi với 行きます, 来ます, 帰ります...).</p>
+                                <div class="space-y-2">
+                                    <p class="text-slate-600 pl-4 border-l-4 border-rose-300 bg-slate-50 py-2 rounded-r-lg">VD: ハノイに いきます。 <span class="text-sm text-slate-500">(Đi Hà Nội)</span></p>
+                                    <p class="text-slate-600 pl-4 border-l-4 border-rose-300 bg-slate-50 py-2 rounded-r-lg">VD: 6じに うちに かえります。 <span class="text-sm text-slate-500">(6 giờ về nhà)</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div class="bg-emerald-50 p-4 border-b border-emerald-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold"><i class="fa-solid fa-location-dot"></i></div>
+                                <h4 class="font-bold text-emerald-900 text-lg">3. [Địa điểm] + に (Tồn tại)</h4>
+                            </div>
+                            <div class="p-5">
+                                <p class="font-medium text-slate-800 mb-3">Nơi người/vật đang tồn tại (Đi với あります, います).</p>
+                                <div class="space-y-2">
+                                    <p class="text-slate-600 pl-4 border-l-4 border-emerald-300 bg-slate-50 py-2 rounded-r-lg">VD: テーブルのうえに えんぴつが あります。 <span class="text-sm text-slate-500">(Bút chì ở trên bàn)</span></p>
+                                    <p class="text-slate-600 pl-4 border-l-4 border-emerald-300 bg-slate-50 py-2 rounded-r-lg">VD: となりのへやに せんせいが います。 <span class="text-sm text-slate-500">(Thầy giáo ở phòng bên)</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                title: "16. Tổng hợp các Trợ từ thường gặp",
+                content: `
+                    <div class="space-y-6 text-[15px] h-full">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-black text-indigo-700 text-lg mb-3 flex items-center gap-2"><div class="bg-indigo-100 w-8 h-8 rounded-full flex items-center justify-center text-indigo-600">は</div> Chủ đề, Nhấn mạnh</h4>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li>Giải thích chủ đề: <em class="bg-slate-50 px-1 rounded not-italic font-medium">これは テキストです</em></li>
+                                <li>Biểu thị tương phản: <em class="bg-slate-50 px-1 rounded not-italic font-medium">ワインは のみますが、ビールは のみません</em></li>
+                                <li>Đi kèm trợ từ khác (には, では): <em class="bg-slate-50 px-1 rounded not-italic font-medium">かいしゃでは はなします...</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-black text-rose-600 text-lg mb-3 flex items-center gap-2"><div class="bg-rose-100 w-8 h-8 rounded-full flex items-center justify-center text-rose-600">が</div> Chủ ngữ thực sự</h4>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li>Nhấn mạnh chủ thể: <em class="bg-slate-50 px-1 rounded not-italic font-medium">だれが きましたか。 / すずきさんが きました。</em></li>
+                                <li>Cung cấp thông tin mới: <em class="bg-slate-50 px-1 rounded not-italic font-medium">あ！ バスが きました！</em></li>
+                                <li>Tồn tại, sở hữu, đặc điểm: <em class="bg-slate-50 px-1 rounded not-italic font-medium">KFCが あります / くるまが 2だい あります</em></li>
+                                <li>Năng lực, mong muốn: <em class="bg-slate-50 px-1 rounded not-italic font-medium">りょうりが できます / みずが のみたいです</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-black text-emerald-600 text-lg mb-3 flex items-center gap-2"><div class="bg-emerald-100 w-8 h-8 rounded-full flex items-center justify-center text-emerald-600">を</div> Tân ngữ, Rời khỏi, Đi qua</h4>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li>Tân ngữ hành động: <em class="bg-slate-50 px-1 rounded not-italic font-medium">ワインを のみます</em></li>
+                                <li>Rời đi, xuống xe: <em class="bg-slate-50 px-1 rounded not-italic font-medium">うちを でます / バスを おります</em></li>
+                                <li>Rẽ, đi qua: <em class="bg-slate-50 px-1 rounded not-italic font-medium">かどを まがって / こうえんを さんぽします</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-black text-blue-600 text-lg mb-3 flex items-center gap-2"><div class="bg-blue-100 w-8 h-8 rounded-full flex items-center justify-center text-blue-600">に</div> Hướng đến, Tồn tại, Thời gian</h4>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li>Hướng di chuyển: <em class="bg-slate-50 px-1 rounded not-italic font-medium">しんじゅくに いきます</em></li>
+                                <li>Địa điểm tồn tại: <em class="bg-slate-50 px-1 rounded not-italic font-medium">トイレは 1かいに あります</em></li>
+                                <li>Đối tượng nhận: <em class="bg-slate-50 px-1 rounded not-italic font-medium">ともだちに でんわします</em></li>
+                                <li>Thời gian cụ thể: <em class="bg-slate-50 px-1 rounded not-italic font-medium">にちようびに みます</em></li>
+                                <li>Mục đích: <em class="bg-slate-50 px-1 rounded not-italic font-medium">スキーに いきます</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-black text-purple-600 text-lg mb-3 flex items-center gap-2"><div class="bg-purple-100 w-8 h-8 rounded-full flex items-center justify-center text-purple-600">で</div> Phương tiện, Nơi hành động</h4>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                                <li>Phương tiện: <em class="bg-slate-50 px-1 rounded not-italic font-medium">タクシーで かえりました</em></li>
+                                <li>Nơi hành động: <em class="bg-slate-50 px-1 rounded not-italic font-medium">マックで たべました</em></li>
+                                <li>Số lượng người (Nhóm): <em class="bg-slate-50 px-1 rounded not-italic font-medium">3にんで いきます</em></li>
+                                <li>Nguyên nhân: <em class="bg-slate-50 px-1 rounded not-italic font-medium">じこで、なりました</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-100 p-5 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-slate-800 text-lg mb-3">Các trợ từ khác</h4>
+                            <ul class="grid md:grid-cols-2 gap-3 text-slate-700">
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>へ:</strong> Tới, hướng về</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>から:</strong> Từ / Vì</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>まで / までに:</strong> Đến / Trước mốc</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>の:</strong> Của (sở hữu/xuất xứ)</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>と:</strong> Và / Cùng với</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>か / や:</strong> Hoặc / Liệt kê "v.v"</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>でも / も:</strong> Thế nào cũng được / Cũng</li>
+                                <li class="bg-white p-2 rounded shadow-sm border border-slate-100"><strong>ごろ / ぐらい:</strong> Khoảng</li>
+                            </ul>
+                        </div>
+                    </div>`
+            }
+        ];
+
+        let flashcardDecks = {
+            "Động từ": verbs,
+            "Tính từ": adjectives,
+            "Từ nghi vấn": questionWords,
+            "Thời gian": timeWords
+        };
+
+        // --- GLOBAL STATE ---
+        let currentWritingSystem = 'kana'; // 'kana' | 'kanji'
+
+        // --- CORE LOGIC ---
+
+        function setWritingSystem(system) {
+            currentWritingSystem = system;
+            
+            // Cập nhật UI nút
+            const btnKana = document.getElementById('toggle-kana');
+            const btnKanji = document.getElementById('toggle-kanji');
+            
+            if (system === 'kana') {
+                btnKana.className = "relative z-10 px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all duration-300";
+                btnKanji.className = "relative z-10 px-4 py-1.5 rounded-lg text-sm font-medium text-white hover:text-indigo-100 transition-all duration-300";
+            } else {
+                btnKana.className = "relative z-10 px-4 py-1.5 rounded-lg text-sm font-medium text-white hover:text-indigo-100 transition-all duration-300";
+                btnKanji.className = "relative z-10 px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all duration-300";
+            }
+            
+            // Re-render bảng tra cứu hiện tại
+            triggerSearchAndRender();
+            // Re-render flashcard nếu đang ở tab flashcard
+            if(document.getElementById('flashcards').classList.contains('active')) {
+                renderFlashcard();
+            }
+        }
+
+        function renderTable(data, tbodyId, type) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = "";
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="px-6 py-8 text-center text-slate-400 font-medium"><i class="fa-solid fa-inbox text-2xl mb-2 block"></i> Không tìm thấy kết quả.</td></tr>`;
+                return;
+            }
+
+            data.forEach((item) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-indigo-50/50 transition-colors";
+
+                let displayWord = "";
+                // Logic hiển thị chữ: Nếu ở chế độ Kanji, hiển thị Furigana bên trên Kanji.
+                // Nếu ở chế độ Kana, hiển thị chữ Kana đơn thuần.
+                if (currentWritingSystem === 'kanji' && item.kanji && item.kanji !== item.kana) {
+                    displayWord = `<ruby>${item.kanji}<rt>${item.kana}</rt></ruby>`;
+                } else {
+                    displayWord = currentWritingSystem === 'kanji' ? item.kanji : item.kana;
+                }
+
+                let rowHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-[17px] font-bold text-slate-800 tracking-wide">${displayWord}</div>
+                        ${item.romaji ? `<div class="text-xs text-slate-500 mt-0.5 font-medium">${item.romaji}</div>` : ''}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-[15px] text-slate-700">${item.vn}</td>
+                `;
+
+                if (type === 'verbs') {
+                    let groupColor = item.group === "1" ? "bg-blue-100 text-blue-700" : item.group === "2" ? "bg-emerald-100 text-emerald-700" : "bg-purple-100 text-purple-700";
+                    rowHTML += `<td class="px-6 py-4 whitespace-nowrap"><span class="text-xs font-bold px-3 py-1 rounded-full ${groupColor}">Nhóm ${item.group}</span></td>`;
+                } else if (type === 'adjectives') {
+                    let typeColor = item.type.includes("-i") ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700";
+                    rowHTML += `<td class="px-6 py-4 whitespace-nowrap"><span class="text-xs font-bold px-3 py-1 rounded-full ${typeColor}">${item.type}</span></td>`;
+                }
+                
+                tr.innerHTML = rowHTML;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterData(data, searchTerm) {
+            if (!searchTerm) return data;
+            const lower = searchTerm.toLowerCase();
+            return data.filter(item => 
+                (item.kanji && item.kanji.toLowerCase().includes(lower)) ||
+                (item.kana && item.kana.toLowerCase().includes(lower)) ||
+                item.vn.toLowerCase().includes(lower) ||
+                (item.romaji && item.romaji.toLowerCase().includes(lower))
+            );
+        }
+
+        function triggerSearchAndRender() {
+            renderTable(filterData(verbs, document.getElementById('search-verbs').value), 'verbs-table-body', 'verbs');
+            renderTable(filterData(adjectives, document.getElementById('search-adj').value), 'adj-table-body', 'adjectives');
+            renderTable(filterData(questionWords, document.getElementById('search-qw').value), 'qw-table-body', 'vocab');
+            renderTable(timeWords, 'time-table-body', 'vocab'); // Thời gian không cần search
+        }
+
+        // --- GRAMMAR LOGIC ---
+        let currentGrammarIdx = 0;
+
+        function renderGrammarSidebar() {
+            const sidebar = document.getElementById('grammar-sidebar');
+            sidebar.innerHTML = "";
+            grammarPoints.forEach((point, idx) => {
+                const btn = document.createElement("button");
+                const isActive = idx === currentGrammarIdx;
+                
+                if (isActive) {
+                    btn.className = `w-full text-left px-5 py-3.5 mb-2 rounded-xl border border-indigo-600 bg-indigo-600 text-white shadow-md transform scale-[1.02] transition-all flex items-center justify-between group`;
+                    btn.innerHTML = `<div class="font-bold text-[15px] leading-tight flex items-start gap-2">${point.title}</div> <i class="fa-solid fa-chevron-right text-indigo-300 text-sm"></i>`;
+                } else {
+                    btn.className = `w-full text-left px-5 py-3.5 mb-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all flex items-center justify-between group`;
+                    btn.innerHTML = `<div class="font-semibold text-[15px] leading-tight flex items-start gap-2">${point.title}</div> <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-400 text-sm transition-colors"></i>`;
+                }
+                
+                btn.onclick = () => {
+                    currentGrammarIdx = idx;
+                    renderGrammarSidebar();
+                    renderGrammarContent();
+                    
+                    // Smooth scroll to top of content on mobile
+                    if (window.innerWidth < 1024) {
+                        document.getElementById('grammar-content').scrollIntoView({behavior: 'smooth', block: 'start'});
+                    }
+                };
+                sidebar.appendChild(btn);
+            });
+        }
+
+        function renderGrammarContent() {
+            const titleEl = document.getElementById('grammar-title');
+            const contentEl = document.getElementById('grammar-content');
+            const point = grammarPoints[currentGrammarIdx];
+            
+            // Remove previous animation to trigger a reflow and restart the animation
+            contentEl.style.animation = 'none';
+            contentEl.offsetHeight; /* trigger reflow */
+            
+            titleEl.innerHTML = `<span class="text-indigo-500 mr-2 opacity-50 text-2xl">•</span> ${point.title}`;
+            contentEl.innerHTML = point.content;
+            
+            // Add the animation class back
+            contentEl.style.animation = 'slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+        }
+
+        // --- FLASHCARD LOGIC ---
+        let currentDeckKey = "Động từ";
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        function renderFlashcardDecks() {
+            const container = document.getElementById('deck-selector');
+            container.innerHTML = "";
+            Object.keys(flashcardDecks).forEach(key => {
+                const btn = document.createElement("button");
+                const isActive = key === currentDeckKey;
+                btn.className = `px-5 py-2.5 rounded-xl text-[15px] font-bold transition-all ${isActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200 transform scale-105' : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-indigo-600 border border-slate-200'}`;
+                btn.textContent = `${key} (${flashcardDecks[key].length})`;
+                btn.onclick = () => {
+                    currentDeckKey = key;
+                    currentCardIndex = 0;
+                    isCardFlipped = false;
+                    renderFlashcardDecks();
+                    renderFlashcard();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderFlashcard() {
+            const deck = flashcardDecks[currentDeckKey];
+            const card = deck[currentCardIndex];
+            
+            document.getElementById('flashcard-counter').textContent = `${currentCardIndex + 1} / ${deck.length}`;
+            
+            // Xử lý hiển thị Flashcard theo Toggle Kana/Kanji
+            const wordDisplay = currentWritingSystem === 'kanji' ? (card.kanji || card.kana) : card.kana;
+            
+            // Khi chọn Kanji, gợi ý ở dưới là cách đọc Kana và Romaji
+            // Khi chọn Kana, gợi ý ở dưới chỉ là Romaji
+            let subtitle = "";
+            if (currentWritingSystem === 'kanji' && card.kanji !== card.kana) {
+                subtitle = card.kana;
+                if (card.romaji) subtitle += " • " + card.romaji;
+            } else {
+                subtitle = card.romaji || "";
+            }
+
+            document.getElementById('card-jp').textContent = wordDisplay;
+            document.getElementById('card-subtitle').textContent = subtitle;
+            document.getElementById('card-vn').textContent = card.vn;
+            
+            const badgesContainer = document.getElementById('card-badges');
+            badgesContainer.innerHTML = "";
+            if (card.group) {
+                badgesContainer.innerHTML += `<span class="text-xs font-bold text-blue-700 bg-blue-100 px-3 py-1.5 rounded-lg">Nhóm ${card.group}</span>`;
+            }
+            if (card.type) {
+                badgesContainer.innerHTML += `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1.5 rounded-lg">${card.type}</span>`;
+            }
+
+            updateFlashcardView();
+        }
+
+        function toggleFlashcard() {
+            isCardFlipped = !isCardFlipped;
+            updateFlashcardView();
+        }
+
+        function updateFlashcardView() {
+            const front = document.getElementById('card-front');
+            const back = document.getElementById('card-back');
+            if (isCardFlipped) {
+                front.style.transform = "rotateX(180deg)";
+                front.style.opacity = "0";
+                front.classList.add("pointer-events-none");
+                
+                back.style.transform = "rotateX(0deg)";
+                back.style.opacity = "1";
+                back.classList.remove("pointer-events-none", "scale-95");
+            } else {
+                front.style.transform = "rotateX(0deg)";
+                front.style.opacity = "1";
+                front.classList.remove("pointer-events-none");
+                
+                back.style.transform = "rotateX(-180deg)";
+                back.style.opacity = "0";
+                back.classList.add("pointer-events-none");
+            }
+        }
+
+        function nextCard() {
+            const deck = flashcardDecks[currentDeckKey];
+            isCardFlipped = false;
+            currentCardIndex = (currentCardIndex + 1) % deck.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            const deck = flashcardDecks[currentDeckKey];
+            isCardFlipped = false;
+            currentCardIndex = (currentCardIndex - 1 + deck.length) % deck.length;
+            renderFlashcard();
+        }
+
+        // --- TAB SWITCHING LOGIC ---
+        function switchTab(targetId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.target === targetId) {
+                    btn.className = "tab-btn active flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold transition-all duration-300 whitespace-nowrap bg-indigo-600 text-white shadow-md transform scale-[1.02]";
+                } else {
+                    btn.className = "tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-slate-500 hover:bg-slate-100 hover:text-indigo-600";
+                }
+            });
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                if (content.id === targetId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('verbs-count').innerHTML = `<span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-bold">${verbs.length} từ</span> thông dụng, ý nghĩa và phân nhóm.`;
+            document.getElementById('adj-count').innerHTML = `<span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-bold">${adjectives.length} từ</span> đuôi -i và đuôi -na.`;
+            document.getElementById('qw-count').innerHTML = `<span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-bold">${questionWords.length} từ</span> để hỏi thông dụng nhất.`;
+
+            // Khởi tạo giao diện Ngữ Pháp
+            renderGrammarSidebar();
+            renderGrammarContent();
+
+            triggerSearchAndRender();
+            renderFlashcardDecks();
+            renderFlashcard();
+
+            document.getElementById('search-verbs').addEventListener('input', triggerSearchAndRender);
+            document.getElementById('search-adj').addEventListener('input', triggerSearchAndRender);
+            document.getElementById('search-qw').addEventListener('input', triggerSearchAndRender);
+            
+            let touchstartX = 0;
+            let touchendX = 0;
+            const flashcardArea = document.getElementById('flashcards');
+            
+            flashcardArea.addEventListener('touchstart', e => {
+                touchstartX = e.changedTouches[0].screenX;
+            });
+            
+            flashcardArea.addEventListener('touchend', e => {
+                touchendX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                if (touchendX < touchstartX - 50) nextCard(); 
+                if (touchendX > touchstartX + 50) prevCard();
+            }
+        });
+    </script>
+</body>
+</html>
